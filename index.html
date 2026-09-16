@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACC CASE LIBRARY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sidebar-w: 240px;
+      --header-h: 60px;
+      --accent: #1a1a1a;
+      --border: #e5e7eb;
+      --muted: #6b7280;
+      --bg: #fafafa;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--accent);
+      background: var(--bg);
+      min-height: 100vh;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      gap: 20px;
+      z-index: 300;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      flex-shrink: 0;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      background: #111;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-mark span {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 400;
+      margin-left: 2px;
+    }
+
+    .search-wrap {
+      flex: 1;
+      max-width: 520px;
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px 8px 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      color: var(--accent);
+    }
+
+    .search-input:focus {
+      border-color: #9ca3af;
+      box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
+      background: #fff;
+    }
+
+    .search-input::placeholder { color: #b0b7c3; }
+
+    .header-count {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ===== LAYOUT ===== */
+    .layout {
+      display: flex;
+      padding-top: var(--header-h);
+      min-height: 100vh;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: fixed;
+      top: var(--header-h);
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid var(--border);
+      padding: 24px 0 40px;
+    }
+
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 4px; }
+
+    .filter-section {
+      padding: 0 20px 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .filter-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .filter-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-clear {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--accent);
+      cursor: pointer;
+      letter-spacing: 0;
+      text-decoration: underline;
+      text-transform: none;
+      display: none;
+    }
+
+    .filter-clear.visible { display: inline; }
+
+    .filter-options {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .filter-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.1s;
+      user-select: none;
+      font-size: 13px;
+    }
+
+    .filter-opt:hover { background: var(--bg); }
+
+    .filter-opt input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .filter-opt-label { flex: 1; line-height: 1.4; }
+
+    .filter-opt-count {
+      font-size: 11px;
+      color: #b0b7c3;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* 年代グリッド */
+    .year-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    /* ===== MAIN ===== */
+    .main {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 28px 32px 80px;
+      min-width: 0;
+    }
+
+    /* ===== ACTIVE FILTERS CHIPS ===== */
+    .active-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+      min-height: 0;
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .chip:hover { opacity: 0.8; }
+
+    .chip-x { font-size: 14px; line-height: 1; margin-left: 1px; }
+
+    /* ===== CARD LIST ===== */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      display: flex;
+      align-items: stretch;
+      min-height: 200px;
+      max-height: 260px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: box-shadow 0.2s, transform 0.2s;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .card.visible:hover {
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+      border-color: #d1d5db;
+      transform: translateY(-1px);
+    }
+
+    .card-thumb {
+      width: 360px;
+      flex-shrink: 0;
+      background: #f1f2f4;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-thumb::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom right,
+          transparent calc(50% - 0.5px),
+          #d1d5db calc(50% - 0.5px),
+          #d1d5db calc(50% + 0.5px),
+          transparent calc(50% + 0.5px)),
+        linear-gradient(to top right,
+          transparent calc(50% - 0.5px),
+          #d1d5db calc(50% - 0.5px),
+          #d1d5db calc(50% + 0.5px),
+          transparent calc(50% + 0.5px));
+    }
+
+    .card-thumb.has-img::before { display: none; }
+
+    .card-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .card-links {
+      width: 150px;
+      flex-shrink: 0;
+      border-left: 1px solid var(--border);
+      padding: 14px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .card-link {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 12px;
+      line-height: 1.3;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .card-link:hover {
+      background: var(--bg);
+      border-color: #9ca3af;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .card-link svg { flex-shrink: 0; }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .tag {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      border: 1px solid;
+      line-height: 1.6;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+    }
+
+    .tag-year { color: #6b7280; border-color: #d1d5db; background: var(--bg); }
+    .tag-div  { color: #6b7280; border-color: #d1d5db; background: var(--bg); }
+    .tag-gp   { color: #c2410c; border-color: #fed7aa; background: #fff7ed; }
+    .tag-gold { color: #92400e; border-color: #fde68a; background: #fffbeb; }
+    .tag-silver { color: #4b5563; border-color: #d1d5db; background: #f9fafb; }
+    .tag-bronze { color: #9f1239; border-color: #fecdd3; background: #fff1f2; }
+    .tag-finalist { color: #1e3a5f; border-color: #bfdbfe; background: #eff6ff; }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+      max-height: calc(15px * 1.45 * 2);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card-client {
+      font-size: 12px;
+      color: #4b5563;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-shrink: 0;
+    }
+
+    .card-summary {
+      font-size: 12px;
+      color: #374151;
+      margin-top: 4px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border-left: 2px solid #e5e7eb;
+      padding-left: 10px;
+      overflow: hidden;
+    }
+
+    .card-summary-line {
+      display: block;
+      line-height: 1.5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .card-agency {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .card-arrow {
+      margin-left: auto;
+      color: #d1d5db;
+      flex-shrink: 0;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .card.visible:hover .card-arrow {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    /* ===== SENTINEL (Infinite scroll) ===== */
+    .sentinel {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sentinel-spinner {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--border);
+      border-top-color: #9ca3af;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .sentinel-spinner.active { display: block; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== STATE ===== */
+    .state-box {
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .state-spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    .state-box p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+
+    .retry-btn {
+      padding: 9px 24px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-family: 'Noto Sans JP', sans-serif;
+      cursor: pointer;
+      border-radius: 6px;
+      color: var(--accent);
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 80px 0;
+      font-size: 14px;
+      color: var(--muted);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a class="logo" href="index.html">
+      <div class="logo-mark"><span>ACC</span></div>
+      <span class="logo-name">CASE LIBRARY<span class="logo-sub"> β</span></span>
+    </a>
+
+    <div class="search-wrap">
+      <svg class="search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input class="search-input" id="search-input" type="text" placeholder="作品名・クライアント・スタッフ名で検索">
+    </div>
+
+    <span class="header-count" id="header-count"></span>
+  </header>
+
+  <!-- LAYOUT -->
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- メダル -->
+      <div class="filter-section">
+        <div class="filter-label">
+          MEDAL
+          <span class="filter-clear" id="clear-medal" onclick="clearFilter('medal')">クリア</span>
+        </div>
+        <div class="filter-options" id="opts-medal">
+          <label class="filter-opt">
+            <input type="checkbox" class="f-medal" value="grand-prix">
+            <span class="filter-opt-label">グランプリ</span>
+            <span class="filter-opt-count" id="cnt-grand-prix"></span>
+          </label>
+          <label class="filter-opt">
+            <input type="checkbox" class="f-medal" value="gold">
+            <span class="filter-opt-label">ゴールド</span>
+            <span class="filter-opt-count" id="cnt-gold"></span>
+          </label>
+          <label class="filter-opt">
+            <input type="checkbox" class="f-medal" value="silver">
+            <span class="filter-opt-label">シルバー</span>
+            <span class="filter-opt-count" id="cnt-silver"></span>
+          </label>
+          <label class="filter-opt">
+            <input type="checkbox" class="f-medal" value="bronze">
+            <span class="filter-opt-label">ブロンズ</span>
+            <span class="filter-opt-count" id="cnt-bronze"></span>
+          </label>
+          <label class="filter-opt">
+            <input type="checkbox" class="f-medal" value="finalist">
+            <span class="filter-opt-label">ファイナリスト</span>
+            <span class="filter-opt-count" id="cnt-finalist"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 部門 -->
+      <div class="filter-section">
+        <div class="filter-label">
+          DIVISION
+          <span class="filter-clear" id="clear-div" onclick="clearFilter('div')">クリア</span>
+        </div>
+        <div class="filter-options" id="opts-div">
+          <label class="filter-opt">
+            <input type="checkbox" class="f-div" value="BC-A">
+            <span class="filter-opt-label">BC-A デジタル</span>
+            <span class="filter-opt-count" id="cnt-BC-A"></span>
+          </label>
+          <label class="filter-opt">
+            <input type="checkbox" class="f-div" value="BC-B">
+            <span class="filter-opt-label">BC-B プロモーション</span>
+            <span class="filter-opt-count" id="cnt-BC-B"></span>
+          </label>
+          <label class="filter-opt">
+            <input type="checkbox" class="f-div" value="BC-C">
+            <span class="filter-opt-label">BC-C PR</span>
+            <span class="filter-opt-count" id="cnt-BC-C"></span>
+          </label>
+          <label class="filter-opt">
+            <input type="checkbox" class="f-div" value="BC-D">
+            <span class="filter-opt-label">BC-D ソーシャル</span>
+            <span class="filter-opt-count" id="cnt-BC-D"></span>
+          </label>
+          <label class="filter-opt">
+            <input type="checkbox" class="f-div" value="PR">
+            <span class="filter-opt-label">PR部門</span>
+            <span class="filter-opt-count" id="cnt-PR"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 年代 -->
+      <div class="filter-section">
+        <div class="filter-label">
+          YEAR
+          <span class="filter-clear" id="clear-year" onclick="clearFilter('year')">クリア</span>
+        </div>
+        <div class="filter-options year-grid" id="opts-year">
+          <!-- JSで動的生成 -->
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <!-- アクティブフィルターチップ -->
+      <div class="active-chips" id="active-chips"></div>
+
+      <!-- State: loading -->
+      <div class="state-box" id="loading-state">
+        <div class="state-spinner"></div>
+        <p>データを読み込んでいます...</p>
+      </div>
+
+      <!-- State: error -->
+      <div class="state-box" id="error-state" style="display:none;">
+        <p id="error-msg">データの読み込みに失敗しました</p>
+        <button class="retry-btn" onclick="loadCards()">再試行</button>
+      </div>
+
+      <!-- カードリスト -->
+      <div class="card-list" id="card-list" style="display:none;"></div>
+
+      <!-- 空 -->
+      <div class="empty-msg" id="empty-msg">該当する作品が見つかりませんでした</div>
+
+      <!-- Infinite scroll sentinel -->
+      <div class="sentinel" id="sentinel">
+        <div class="sentinel-spinner" id="sentinel-spinner"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const DATA_URL   = './data.json?v=8';
+    const CACHE_KEY  = 'acc_cards_cache_v8';
+    const CACHE_TTL  = 60 * 60 * 1000;
+    const PAGE_SIZE  = 20;
+
+    const MEDAL_TAG = {
+      'grand-prix': { cls: 'tag-gp',       label: 'グランプリ' },
+      'gold'      : { cls: 'tag-gold',     label: 'ゴールド'   },
+      'silver'    : { cls: 'tag-silver',   label: 'シルバー'   },
+      'bronze'    : { cls: 'tag-bronze',   label: 'ブロンズ'   },
+      'finalist'  : { cls: 'tag-finalist', label: 'ファイナリスト' },
+    };
+
+    // ===== STATE =====
+    let allCards    = [];
+    let filtered    = [];
+    let rendered    = 0;
+    let isLoading   = false;
+    let searchQ     = '';
+    let filterMedal = new Set();
+    let filterDiv   = new Set();
+    let filterYear  = new Set();
+
+    // ===== CACHE =====
+    function getCache() {
+      try {
+        const item = localStorage.getItem(CACHE_KEY);
+        if (!item) return null;
+        const { cards, timestamp } = JSON.parse(item);
+        if (Date.now() - timestamp > CACHE_TTL) return null;
+        return cards;
+      } catch { return null; }
+    }
+
+    function setCache(cards) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ cards, timestamp: Date.now() }));
+      } catch {}
+    }
+
+    // ===== LOAD =====
+    async function loadCards() {
+      document.getElementById('loading-state').style.display = '';
+      document.getElementById('error-state').style.display = 'none';
+      document.getElementById('card-list').style.display = 'none';
+
+      const cached = getCache();
+      if (cached) { init(cached); return; }
+
+      try {
+        const res  = await fetch(DATA_URL);
+        const data = await res.json();
+        if (!data.cards) throw new Error('no cards');
+        setCache(data.cards);
+        init(data.cards);
+      } catch (e) {
+        document.getElementById('loading-state').style.display = 'none';
+        document.getElementById('error-state').style.display = '';
+        document.getElementById('error-msg').textContent = 'データの読み込みに失敗しました: ' + e.message;
+      }
+    }
+
+    function init(cards) {
+      allCards = cards;
+      buildYearFilter();
+      buildCounts();
+      applyUrlParams();
+      applyFilter();
+      document.getElementById('loading-state').style.display = 'none';
+      document.getElementById('card-list').style.display = '';
+    }
+
+    function applyUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const year  = params.get('year');
+      const medal = params.get('medal');
+      const div   = params.get('div');
+      const q     = params.get('q');
+
+      if (year) {
+        const cb = document.querySelector(`.f-year[value="${year}"]`);
+        if (cb) { cb.checked = true; filterYear.add(String(year)); }
+        document.getElementById('clear-year').classList.add('visible');
+      }
+      if (medal) {
+        const cb = document.querySelector(`.f-medal[value="${medal}"]`);
+        if (cb) { cb.checked = true; filterMedal.add(medal); }
+        document.getElementById('clear-medal').classList.add('visible');
+      }
+      if (div) {
+        const cb = document.querySelector(`.f-div[value="${div}"]`);
+        if (cb) { cb.checked = true; filterDiv.add(div); }
+        document.getElementById('clear-div').classList.add('visible');
+      }
+      if (q) {
+        searchQ = q.toLowerCase();
+        const input = document.getElementById('search-input');
+        if (input) input.value = q;
+      }
+    }
+
+    // ===== YEAR FILTER BUILD =====
+    function buildYearFilter() {
+      const years = [...new Set(allCards.map(c => c.year))].filter(Boolean).sort((a,b) => b - a);
+      const grid = document.getElementById('opts-year');
+      grid.innerHTML = years.map(y => `
+        <label class="filter-opt">
+          <input type="checkbox" class="f-year" value="${y}">
+          <span class="filter-opt-label">${y}</span>
+          <span class="filter-opt-count" id="cnt-${y}"></span>
+        </label>
+      `).join('');
+      grid.querySelectorAll('.f-year').forEach(cb => cb.addEventListener('change', onFilterChange));
+    }
+
+    // ===== COUNT BADGES =====
+    function buildCounts() {
+      const medals = ['grand-prix','gold','silver','bronze','finalist'];
+      const divs   = ['BC-A','BC-B','BC-C','BC-D','PR'];
+      const years  = [...new Set(allCards.map(c => c.year))].filter(Boolean);
+
+      medals.forEach(m => {
+        const el = document.getElementById('cnt-' + m);
+        if (el) el.textContent = allCards.filter(c => c.medal === m).length;
+      });
+      divs.forEach(d => {
+        const el = document.getElementById('cnt-' + d);
+        if (el) el.textContent = allCards.filter(c => c.division === d).length;
+      });
+      years.forEach(y => {
+        const el = document.getElementById('cnt-' + y);
+        if (el) el.textContent = allCards.filter(c => c.year === y).length;
+      });
+    }
+
+    // ===== SEARCH =====
+    function buildSearchText(c) {
+      return [c.title, c.advertiser, c.agency, c.productionCompany,
+              c.creativeDirector, c.staff, c.workNumber, c.productName,
+              c.summary, c.overview]
+        .filter(Boolean).join(' ').toLowerCase();
+    }
+
+    // ===== FILTER =====
+    function applyFilter() {
+      const q = searchQ.toLowerCase().trim();
+
+      filtered = allCards.filter(c => {
+        if (filterMedal.size && !filterMedal.has(c.medal)) return false;
+        if (filterDiv.size   && !filterDiv.has(c.division)) return false;
+        if (filterYear.size  && !filterYear.has(String(c.year))) return false;
+        if (q && !buildSearchText(c).includes(q)) return false;
+        return true;
+      });
+
+      rendered = 0;
+      document.getElementById('card-list').innerHTML = '';
+      updateChips();
+      updateCount();
+
+      const empty = document.getElementById('empty-msg');
+      if (filtered.length === 0) {
+        empty.style.display = '';
+      } else {
+        empty.style.display = 'none';
+        renderBatch();
+      }
+    }
+
+    // ===== RENDER =====
+    function renderBatch() {
+      if (isLoading) return;
+      const batch = filtered.slice(rendered, rendered + PAGE_SIZE);
+      if (!batch.length) return;
+
+      isLoading = true;
+      const list = document.getElementById('card-list');
+
+      batch.forEach((card, batchIdx) => {
+        const el = buildCard(card);
+        list.appendChild(el);
+
+        setTimeout(() => {
+          el.classList.add('visible');
+          if (card.thumbnailUrl) {
+            const img = el.querySelector('img');
+            if (img) {
+              img.onload = () => { img.style.opacity = 1; };
+              img.src = card.thumbnailUrl;
+              el.querySelector('.card-thumb').classList.add('has-img');
+            }
+          }
+        }, batchIdx * 30);
+      });
+
+      rendered += batch.length;
+      isLoading = false;
+    }
+
+    const LINK_ICONS = {
+      site : `<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+      video: `<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>`,
+      x    : `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+    };
+
+    function buildCard(card) {
+      const medal = MEDAL_TAG[card.medal] || { cls: 'tag-silver', label: card.medal };
+
+      const summaryLines = card.summary
+        ? card.summary.split('\n').filter(Boolean).slice(0, 3)
+        : [];
+
+      const summaryHTML = summaryLines.length
+        ? `<div class="card-summary">${summaryLines.map(l =>
+            `<span class="card-summary-line">${escHtml(l)}</span>`
+          ).join('')}</div>`
+        : '';
+
+      const links = [
+        { url: card.siteUrl,  label: '公式サイト', icon: 'site'  },
+        { url: card.videoUrl, label: 'YouTube',    icon: 'video' },
+        { url: card.xUrl,     label: '公式SNS',    icon: 'x'     },
+      ].filter(l => l.url && l.url.trim());
+
+      const linksHTML = links.length
+        ? `<div class="card-links">${links.map(l =>
+            `<a class="card-link" href="${escHtml(l.url)}" target="_blank" rel="noopener">
+              ${LINK_ICONS[l.icon]}<span>${escHtml(l.label)}</span>
+            </a>`
+          ).join('')}</div>`
+        : '';
+
+      const el = document.createElement('div');
+      el.className = 'card';
+      const detailUrl = `detail.html?id=${encodeURIComponent(card.workNumber || card.id)}`;
+      el.innerHTML = `
+        <div class="card-thumb">
+          ${card.thumbnailUrl ? `<img alt="${escHtml(card.title)}" loading="lazy">` : ''}
+        </div>
+        <div class="card-body">
+          <div class="card-tags">
+            ${card.year   ? `<span class="tag tag-year">${card.year}</span>` : ''}
+            ${card.division ? `<span class="tag tag-div">${escHtml(card.division)}</span>` : ''}
+            <span class="tag ${medal.cls}">${medal.label}</span>
+          </div>
+          <div class="card-title">${escHtml(card.title)}</div>
+          <div class="card-client">${escHtml(card.advertiser || '')}</div>
+          ${summaryHTML}
+          <div class="card-footer">
+            <span class="card-agency">${escHtml(card.agency || '')}</span>
+            <svg class="card-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+        ${linksHTML}
+      `;
+
+      el.addEventListener('click', () => { window.location.href = detailUrl; });
+      el.querySelectorAll('.card-link').forEach(l =>
+        l.addEventListener('click', e => e.stopPropagation())
+      );
+      return el;
+    }
+
+    // ===== INFINITE SCROLL =====
+    const sentinel = document.getElementById('sentinel');
+    const sentinelSpinner = document.getElementById('sentinel-spinner');
+
+    const observer = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      if (rendered >= filtered.length) {
+        sentinelSpinner.classList.remove('active');
+        return;
+      }
+      sentinelSpinner.classList.add('active');
+      setTimeout(() => {
+        renderBatch();
+        if (rendered >= filtered.length) sentinelSpinner.classList.remove('active');
+      }, 200);
+    }, { rootMargin: '200px' });
+
+    observer.observe(sentinel);
+
+    // ===== FILTER EVENTS =====
+    document.querySelectorAll('.f-medal').forEach(cb => cb.addEventListener('change', onFilterChange));
+    document.querySelectorAll('.f-div').forEach(cb => cb.addEventListener('change', onFilterChange));
+
+    function onFilterChange() {
+      filterMedal = new Set([...document.querySelectorAll('.f-medal:checked')].map(c => c.value));
+      filterDiv   = new Set([...document.querySelectorAll('.f-div:checked')].map(c => c.value));
+      filterYear  = new Set([...document.querySelectorAll('.f-year:checked')].map(c => c.value));
+
+      document.getElementById('clear-medal').classList.toggle('visible', filterMedal.size > 0);
+      document.getElementById('clear-div').classList.toggle('visible', filterDiv.size > 0);
+      document.getElementById('clear-year').classList.toggle('visible', filterYear.size > 0);
+
+      applyFilter();
+    }
+
+    function clearFilter(type) {
+      if (type === 'medal') document.querySelectorAll('.f-medal').forEach(cb => cb.checked = false);
+      if (type === 'div')   document.querySelectorAll('.f-div').forEach(cb => cb.checked = false);
+      if (type === 'year')  document.querySelectorAll('.f-year').forEach(cb => cb.checked = false);
+      onFilterChange();
+    }
+
+    // ===== CHIPS =====
+    const MEDAL_LABELS = {
+      'grand-prix': 'グランプリ', 'gold': 'ゴールド',
+      'silver': 'シルバー', 'bronze': 'ブロンズ', 'finalist': 'ファイナリスト'
+    };
+
+    function updateChips() {
+      const wrap = document.getElementById('active-chips');
+      wrap.innerHTML = '';
+
+      filterMedal.forEach(v => {
+        wrap.appendChild(makeChip(MEDAL_LABELS[v] || v, () => {
+          document.querySelector(`.f-medal[value="${v}"]`).checked = false;
+          onFilterChange();
+        }));
+      });
+
+      filterDiv.forEach(v => {
+        wrap.appendChild(makeChip(v, () => {
+          document.querySelector(`.f-div[value="${v}"]`).checked = false;
+          onFilterChange();
+        }));
+      });
+
+      filterYear.forEach(v => {
+        wrap.appendChild(makeChip(v, () => {
+          const cb = document.querySelector(`.f-year[value="${v}"]`);
+          if (cb) cb.checked = false;
+          onFilterChange();
+        }));
+      });
+
+      if (searchQ) {
+        wrap.appendChild(makeChip(`"${searchQ}"`, () => {
+          document.getElementById('search-input').value = '';
+          searchQ = '';
+          applyFilter();
+        }));
+      }
+    }
+
+    function makeChip(label, onRemove) {
+      const el = document.createElement('div');
+      el.className = 'chip';
+      el.innerHTML = `${escHtml(label)}<span class="chip-x">×</span>`;
+      el.querySelector('.chip-x').onclick = e => { e.preventDefault(); onRemove(); };
+      return el;
+    }
+
+    // ===== COUNT =====
+    function updateCount() {
+      document.getElementById('header-count').textContent =
+        `${filtered.length.toLocaleString()} 件`;
+    }
+
+    // ===== SEARCH =====
+    let searchTimer;
+    document.getElementById('search-input').addEventListener('input', e => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        searchQ = e.target.value;
+        applyFilter();
+      }, 250);
+    });
+
+    // ===== UTIL =====
+    function escHtml(s) {
+      return String(s || '')
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // ===== START =====
+    loadCards();
+  </script>
+
+</body>
+</html>
